@@ -5,7 +5,10 @@ ARG TARGETARCH
 
 # Install aditional dependencies
 ARG GOMPLATE_VERSION=3.10.0
+# Varnish 6.6 and 7.0 are based on Debian 11 (EOL), whose security packages were removed from the mirrors.
+# Install from the main repo instead (newer images do not have sources.list).
 RUN set -xe; \
+	[ ! -f /etc/apt/sources.list ] || sed -i '/bullseye-security/d' /etc/apt/sources.list; \
 	apt-get update; \
 	apt-get install -y --no-install-recommends curl net-tools; \
 	rm -rf /var/lib/apt/lists/*; \
