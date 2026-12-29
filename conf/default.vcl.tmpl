@@ -149,7 +149,7 @@ sub vcl_synth {
 
   # Otherwise redirect to the homepage, which will likely be in the cache.
   set resp.http.Content-Type = "text/html; charset=utf-8";
-  synthetic( {"
+  set resp.body = {"
 <html>
 <head>
   <title>Page Unavailable</title>
@@ -169,7 +169,7 @@ sub vcl_synth {
   </div>
 </body>
 </html>
-"} );
+"};
   return (deliver);
 }
 
