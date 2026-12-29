@@ -9,7 +9,7 @@ DOCKER ?= docker
 DOCKER_BUILDKIT=1
 
 IMAGE ?= docksal/varnish
-VERSION ?= 7.0
+VERSION ?= 9.1
 UPSTREAM_IMAGE ?= varnish:$(VERSION)
 BUILD_IMAGE_TAG ?= $(IMAGE):$(VERSION)-build
 NAME = docksal-varnish-$(VERSION)
