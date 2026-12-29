@@ -8,7 +8,7 @@ This image(s) is part of the [Docksal](http://docksal.io) image library.
 ## Versions
 
 - `docksal/varnish:6.0`
-- `docksal/varnish:9.1`
+- `docksal/varnish:9.1`, `docksal/varnish:latest`
 
 Image tag scheme: `<software-version>[-<image-stability-tag>][-<flavor>]`
 

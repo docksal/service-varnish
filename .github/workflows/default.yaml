@@ -23,6 +23,7 @@ defaults:
 
 env:
   IMAGE: docksal/varnish
+  LATEST_VERSION: "9.1" # Also published as "latest"
   #DOCKSAL_VERSION: develop
 
 jobs:

@@ -68,6 +68,11 @@ if [[ "${GITHUB_REF}" =~ "refs/tags/" ]]; then
 	imageTagArr+=("${IMAGE}:$(join ${VERSION_PREFIX}${VERSION} ${releaseMajor}.${releaseMinor} ${VERSION_SUFFIX})")
 fi
 
+# master, tags/v1.0.0 => latest (LATEST_VERSION only)
+if [[ "${VERSION}" == "${LATEST_VERSION}" ]] && [[ "${GITHUB_REF}" =~ ^refs/(heads/master$|tags/) ]]; then
+	imageTagArr+=("${IMAGE}:latest")
+fi
+
 # Note: imageTagArr is passed as variable name ("reference") and then expanded inside the called function
 # See https://stackoverflow.com/questions/16461656/how-to-pass-array-as-an-argument-to-a-function-in-bash/26443029#26443029
 # DockerHub tags
