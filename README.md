@@ -71,3 +71,6 @@ To provide a custom VCL config mount it at `/opt/default.vcl`.
 
 When used with Docksal, custom VCL is automatically loaded from `.docksal/etc/varnish/default.vcl` if one exists 
 in the project codebase.
+
+Varnish 9 removed `synthetic()`. Replace `synthetic("...");` with `set resp.body = "...";` in `vcl_synth` 
+or `set beresp.body = "...";` in `vcl_backend_error`. This syntax also works in Varnish 6.0.
