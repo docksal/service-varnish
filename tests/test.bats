@@ -185,4 +185,10 @@ _healthcheck_wait ()
 	run make exec -e CMD='cat /etc/varnish/default.vcl | grep "req.http.$${VARNISH_CACHE_TAGS_HEADER}"'
 	[[ "VARNISH_CACHE_TAGS_HEADER" && ${status} == 0 ]]
 	unset output
+
+	# Confirm the custom cache tags header is stripped from Varnish response
+	run curl -sSk -m 1 -I http://localhost:2580/ban.html
+	[[ "$output" =~ "HTTP/1.1 200 OK" ]]
+	[[ ! "$output" =~ "Cache-Tags-Custom" ]]
+	unset output
 }

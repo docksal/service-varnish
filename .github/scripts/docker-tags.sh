@@ -35,7 +35,7 @@ set_output() {
 	# Print with new lines for output in build logs
 	(IFS=$'\n'; echo "${outputArr[*]}")
 	# Using newlines in output variables does not seem to work, so we'll use comas
-	(IFS=$','; echo "::set-output name=tags::${outputArr[*]}")
+	(IFS=$','; echo "tags=${outputArr[*]}" | tee -a "${GITHUB_OUTPUT}")
 }
 
 # Image tags
@@ -66,6 +66,11 @@ if [[ "${GITHUB_REF}" =~ "refs/tags/" ]]; then
 	imageTagArr+=("${IMAGE}:$(join ${VERSION_PREFIX}${VERSION} ${VERSION_SUFFIX})")
 	imageTagArr+=("${IMAGE}:$(join ${VERSION_PREFIX}${VERSION} ${releaseMajor} ${VERSION_SUFFIX})")
 	imageTagArr+=("${IMAGE}:$(join ${VERSION_PREFIX}${VERSION} ${releaseMajor}.${releaseMinor} ${VERSION_SUFFIX})")
+fi
+
+# master, tags/v1.0.0 => latest (LATEST_VERSION only)
+if [[ "${VERSION}" == "${LATEST_VERSION}" ]] && [[ "${GITHUB_REF}" =~ ^refs/(heads/master$|tags/) ]]; then
+	imageTagArr+=("${IMAGE}:latest")
 fi
 
 # Note: imageTagArr is passed as variable name ("reference") and then expanded inside the called function

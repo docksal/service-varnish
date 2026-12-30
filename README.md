@@ -7,9 +7,8 @@ This image(s) is part of the [Docksal](http://docksal.io) image library.
 
 ## Versions
 
-- `docksal/varnish:4.1` (`docksal/varnish:4.1-2.0`)
-- `docksal/varnish:6.0` (`docksal/varnish:6.0-2.0`)
-- `docksal/varnish:6.1` (`docksal/varnish:6.1-2.0`, `docksal/varnish:latest`)
+- `docksal/varnish:6.0`
+- `docksal/varnish:9.1`, `docksal/varnish:latest`
 
 Image tag scheme: `<software-version>[-<image-stability-tag>][-<flavor>]`
 
@@ -72,3 +71,6 @@ To provide a custom VCL config mount it at `/opt/default.vcl`.
 
 When used with Docksal, custom VCL is automatically loaded from `.docksal/etc/varnish/default.vcl` if one exists 
 in the project codebase.
+
+Varnish 9 removed `synthetic()`. Replace `synthetic("...");` with `set resp.body = "...";` in `vcl_synth` 
+or `set beresp.body = "...";` in `vcl_backend_error`. This syntax also works in Varnish 6.0.
